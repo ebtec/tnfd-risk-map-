@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${DB_USER:-tnfd}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-tnfdpass}
+      POSTGRES_DB: ${DB_NAME:-tnfd_risk}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tnfd"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: ./services/api
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${DB_USER:-tnfd}:${DB_PASSWORD:-tnfdpass}@db:5432/${DB_NAME:-tnfd_risk}
+      WEIGHTS_PATH: /app/shared/scoring/weights.yaml
+      CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - ./shared:/app/shared
+      - ./data:/app/data
+
+  tiles:
+    image: maptiler/tileserver-gl:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/mbtiles:/data
+      - ./services/tiles/config.json:/data/config.json
+    command: ["--config", "/data/config.json"]
+
+  ui:
+    build: ./services/ui
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+      - tiles
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_TILES_URL: http://localhost:8080
+      NEXT_PUBLIC_OFFLINE_TILES: "true"
+      NEXT_PUBLIC_FALLBACK_TILES: "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+
+volumes:
+  pgdata:

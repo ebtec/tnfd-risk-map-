@@ -1,0 +1,349 @@
+/* ============================================================
+   TNFD Risk Map - Global Styles
+   ============================================================ */
+
+/* Reset / Normalize */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #f5f5f5;
+}
+
+#__next {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px;
+  background: #1565c0;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+/* Main layout container */
+.main-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Left sidebar panel */
+.left-panel {
+  width: 320px;
+  min-width: 320px;
+  background: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  overflow-y: auto;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+/* Map area */
+.map-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Map container */
+.map-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   Ranking Panel
+   ============================================================ */
+
+.ranking-panel {
+  padding: 16px;
+}
+
+.ranking-panel__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #1565c0;
+}
+
+.ranking-panel__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ranking-item:hover {
+  background: #f5f8ff;
+}
+
+.ranking-item--selected {
+  background: #e3f2fd;
+  border-color: #90caf9;
+}
+
+.ranking-item__rank {
+  font-size: 13px;
+  font-weight: 700;
+  color: #888;
+  min-width: 22px;
+  text-align: center;
+}
+
+.ranking-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ranking-item__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ranking-item__bar-container {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.ranking-item__bar-segment {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.ranking-item__score {
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 32px;
+  text-align: right;
+}
+
+/* ============================================================
+   Risk Layer Toggle
+   ============================================================ */
+
+.layer-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  min-width: 200px;
+}
+
+.layer-toggle__title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.layer-toggle__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 13px;
+  color: #333;
+}
+
+.layer-toggle__item input[type="checkbox"] {
+  accent-color: #1565c0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.layer-toggle__color-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.layer-toggle__label {
+  flex: 1;
+}
+
+/* ============================================================
+   Popup
+   ============================================================ */
+
+.asset-popup {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  min-width: 260px;
+  max-width: 300px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+}
+
+.asset-popup__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.asset-popup__name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+}
+
+.asset-popup__close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+  line-height: 1;
+}
+
+.asset-popup__close:hover {
+  color: #333;
+}
+
+.asset-popup__score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.asset-popup__total-label {
+  font-size: 13px;
+  color: #666;
+}
+
+.asset-popup__total-value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.asset-popup__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.asset-popup__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.asset-popup__bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.asset-popup__bar-label {
+  font-size: 12px;
+  color: #666;
+  min-width: 50px;
+}
+
+.asset-popup__bar-track {
+  flex: 1;
+  height: 10px;
+  background: #eee;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.asset-popup__bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.asset-popup__bar-value {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 24px;
+  text-align: right;
+  color: #333;
+}
+
+.asset-popup__description {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.5;
+  padding-top: 8px;
+  border-top: 1px solid #eee;
+}
+
+/* ============================================================
+   MapLibre overrides
+   ============================================================ */
+
+.maplibregl-popup-content {
+  padding: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+.maplibregl-popup-close-button {
+  display: none !important;
+}
